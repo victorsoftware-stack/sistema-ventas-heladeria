@@ -290,7 +290,14 @@ export async function seedDatabase() {
   ];
 
   for (const prod of productSeed) {
-    await db.insert(products).values(prod).onConflictDoNothing();
+    const imageUrl = `/images/products/${prod.sku.toLowerCase()}.jpg`;
+    await db
+      .insert(products)
+      .values({ ...prod, imageUrl })
+      .onConflictDoUpdate({
+        target: products.sku,
+        set: { imageUrl },
+      });
   }
 
   console.log("Seed completed successfully.");

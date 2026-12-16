@@ -99,6 +99,7 @@ export const products = pgTable("products", {
   minStock: integer("min_stock").notNull().default(10),
   active: boolean("active").notNull().default(true),
   emoji: text("emoji").notNull().default("🍨"),
+  imageUrl: text("image_url").notNull().default(""),
   badgeColor: text("badge_color").notNull().default("#f43f5e"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),

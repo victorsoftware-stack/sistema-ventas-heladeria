@@ -38,6 +38,7 @@ export interface PosProduct {
   minStock: number;
   active: boolean;
   emoji: string;
+  imageUrl?: string;
   badgeColor: string;
 }
 
@@ -293,8 +294,16 @@ export function PosTerminal({
               className="rounded-xl border border-slate-100 dark:border-slate-800 bg-rose-50/40 dark:bg-slate-800/50 p-3 space-y-2"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-xl">{item.product.emoji}</span>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {item.product.imageUrl ? (
+                    <img
+                      src={item.product.imageUrl}
+                      alt={locale === "es" ? item.product.nameEs : item.product.nameEn}
+                      className="h-9 w-9 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-slate-700"
+                    />
+                  ) : (
+                    <span className="text-xl">{item.product.emoji}</span>
+                  )}
                   <div className="min-w-0">
                     <p className="text-sm font-semibold truncate">
                       {locale === "es" ? item.product.nameEs : item.product.nameEn}
@@ -524,20 +533,29 @@ export function PosTerminal({
                   className="group text-left rounded-2xl border border-rose-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-xs hover:shadow-md hover:border-rose-400 dark:hover:border-rose-500 transition flex flex-col justify-between disabled:opacity-50 cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="relative mb-2.5 overflow-hidden rounded-xl bg-rose-50 dark:bg-slate-800">
+                      {product.imageUrl ? (
+                        <img
+                          src={product.imageUrl}
+                          alt={locale === "es" ? product.nameEs : product.nameEn}
+                          loading="lazy"
+                          className="h-24 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div
+                          className="flex h-24 w-full items-center justify-center text-3xl"
+                          style={{ backgroundColor: `${product.badgeColor}20` }}
+                        >
+                          {product.emoji}
+                        </div>
+                      )}
                       <span
-                        className="flex h-11 w-11 items-center justify-center rounded-xl text-2xl shadow-xs"
-                        style={{ backgroundColor: `${product.badgeColor}20` }}
-                      >
-                        {product.emoji}
-                      </span>
-                      <span
-                        className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                        className={`absolute top-2 right-2 rounded-lg px-2 py-0.5 text-[10px] font-bold shadow-xs backdrop-blur-xs ${
                           out
-                            ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                            ? "bg-rose-100/95 text-rose-700 dark:bg-rose-950/90 dark:text-rose-300"
                             : low
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                            : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                            ? "bg-amber-100/95 text-amber-800 dark:bg-amber-950/90 dark:text-amber-300"
+                            : "bg-emerald-100/95 text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300"
                         }`}
                       >
                         {out

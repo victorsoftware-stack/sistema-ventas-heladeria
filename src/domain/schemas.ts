@@ -20,6 +20,16 @@ export const createProductSchema = z.strictObject({
   minStock: z.number().int().min(0).max(10_000).optional().default(10),
   active: z.boolean().optional().default(true),
   emoji: z.string().trim().min(1).max(8).optional().default("🍨"),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine(
+      (v) => v === "" || v.startsWith("/") || v.startsWith("https://"),
+      "imageUrl must be a relative path or https URL"
+    )
+    .optional()
+    .default(""),
   badgeColor: z
     .string()
     .trim()

@@ -183,8 +183,18 @@ export function InventoryManager({
                 <tr key={p.id} className="hover:bg-rose-50/30 dark:hover:bg-slate-800/40">
                   <td className="px-4 py-3 font-mono text-xs">{p.sku}</td>
                   <td className="px-4 py-3 font-medium">
-                    <span className="mr-2">{p.emoji}</span>
-                    {locale === "es" ? p.nameEs : p.nameEn}
+                    <div className="flex items-center gap-2.5">
+                      {p.imageUrl ? (
+                        <img
+                          src={p.imageUrl}
+                          alt={locale === "es" ? p.nameEs : p.nameEn}
+                          className="h-8 w-8 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-slate-700"
+                        />
+                      ) : (
+                        <span>{p.emoji}</span>
+                      )}
+                      <span>{locale === "es" ? p.nameEs : p.nameEn}</span>
+                    </div>
                   </td>
                   <td className="px-4 py-3 hidden md:table-cell text-xs text-slate-500">
                     {cat ? (locale === "es" ? cat.nameEs : cat.nameEn) : "-"}

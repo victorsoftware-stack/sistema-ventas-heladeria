@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
         minStock: data.minStock,
         active: data.active,
         emoji: data.emoji,
+        imageUrl: data.imageUrl,
         badgeColor: data.badgeColor,
       })
       .returning();

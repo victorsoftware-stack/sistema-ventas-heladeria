@@ -46,6 +46,7 @@ export async function PATCH(
   if (d.minStock !== undefined) updates.minStock = d.minStock;
   if (d.active !== undefined) updates.active = d.active;
   if (d.emoji !== undefined) updates.emoji = d.emoji;
+  if (d.imageUrl !== undefined) updates.imageUrl = d.imageUrl;
   if (d.badgeColor !== undefined) updates.badgeColor = d.badgeColor;
 
   const db = getDb();
