@@ -70,7 +70,7 @@ export const verification = pgTable("verification", {
 export const storeSettings = pgTable("store_settings", {
   id: text("id").primaryKey().default("default"),
   storeName: text("store_name").notNull().default("GelatoPOS Heladería"),
-  currency: text("currency").notNull().default("USD"), // 'USD' | 'COP'
+  currency: text("currency").notNull().default("COP"), // 'USD' | 'COP'
   taxRateBps: integer("tax_rate_bps").notNull().default(800), // 800 = 8.00%
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

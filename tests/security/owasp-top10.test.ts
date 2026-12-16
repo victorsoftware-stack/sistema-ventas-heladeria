@@ -174,7 +174,7 @@ describe("OWASP Top 10 Security Verification Suite", () => {
       body: JSON.stringify({
         items: [{ productId: prod.id, quantity: 1 }],
         paymentMethod: "CASH",
-        amountPaidCents: 1000,
+        amountPaidCents: prod.priceCents * 2,
         totalCents: 1, // Stripped/rejected by z.strictObject
       }),
     });

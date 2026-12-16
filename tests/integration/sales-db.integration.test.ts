@@ -27,7 +27,7 @@ describe("Sales & Inventory DB Integration (Neon Postgres)", () => {
         items: [{ productId: product.id, quantity: 2, notes: "Integration test" }],
         discountCents: 0,
         paymentMethod: "CASH",
-        amountPaidCents: 2000,
+        amountPaidCents: product.priceCents * 3,
         customerName: "Test Customer",
       },
       cashierId: admin.id,

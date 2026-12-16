@@ -6,16 +6,19 @@ import { auth } from "@/lib/auth";
 export async function seedDatabase() {
   const db = getDb();
 
-  // 1. Store settings
+  // 1. Store settings (Colombian Pesos COP, 8% Impoconsumo)
   await db
     .insert(storeSettings)
     .values({
       id: "default",
       storeName: "GelatoPOS Artisanal",
-      currency: "USD",
+      currency: "COP",
       taxRateBps: 800, // 8%
     })
-    .onConflictDoNothing();
+    .onConflictDoUpdate({
+      target: storeSettings.id,
+      set: { currency: "COP", taxRateBps: 800 },
+    });
 
   // 2. Demo Users via Better Auth API so password hashing uses official scrypt
   const usersToCreate = [
@@ -99,7 +102,7 @@ export async function seedDatabase() {
       descriptionEs: "Helado cremoso con fresas frescas de temporada",
       descriptionEn: "Creamy gelato made with fresh seasonal strawberries",
       productType: "FLAVOR",
-      priceCents: 350,
+      priceCents: 900000,
       stock: 80,
       minStock: 15,
       emoji: "🍓",
@@ -113,7 +116,7 @@ export async function seedDatabase() {
       descriptionEs: "Cacao oscuro 70% con textura aterciopelada",
       descriptionEn: "70% dark cocoa with velvety texture",
       productType: "FLAVOR",
-      priceCents: 375,
+      priceCents: 950000,
       stock: 95,
       minStock: 15,
       emoji: "🍫",
@@ -127,7 +130,7 @@ export async function seedDatabase() {
       descriptionEs: "Pistacho tostado artesanal con toque salino",
       descriptionEn: "Roasted artisanal pistachio with a hint of sea salt",
       productType: "FLAVOR",
-      priceCents: 425,
+      priceCents: 1150000,
       stock: 45,
       minStock: 10,
       emoji: "💚",
@@ -141,7 +144,7 @@ export async function seedDatabase() {
       descriptionEs: "Vaina natural de vainilla de Madagascar",
       descriptionEn: "Natural Madagascar vanilla bean",
       productType: "FLAVOR",
-      priceCents: 325,
+      priceCents: 850000,
       stock: 100,
       minStock: 15,
       emoji: "🍦",
@@ -155,7 +158,7 @@ export async function seedDatabase() {
       descriptionEs: "100% fruta tropical, libre de lácteos",
       descriptionEn: "100% tropical fruit, dairy-free sorbet",
       productType: "FLAVOR",
-      priceCents: 350,
+      priceCents: 900000,
       stock: 60,
       minStock: 12,
       emoji: "🥭",
@@ -169,7 +172,7 @@ export async function seedDatabase() {
       descriptionEs: "Menta fresca con trozos de chocolate semiamargo",
       descriptionEn: "Fresh mint with semi-sweet chocolate flakes",
       productType: "FLAVOR",
-      priceCents: 375,
+      priceCents: 950000,
       stock: 50,
       minStock: 10,
       emoji: "🌿",
@@ -183,7 +186,7 @@ export async function seedDatabase() {
       descriptionEs: "Cono crujiente recién horneado",
       descriptionEn: "Freshly baked crispy waffle cone",
       productType: "PRESENTATION",
-      priceCents: 125,
+      priceCents: 350000,
       stock: 150,
       minStock: 25,
       emoji: "🧇",
@@ -197,7 +200,7 @@ export async function seedDatabase() {
       descriptionEs: "Vaso ecológico con cucharita",
       descriptionEn: "Eco-friendly cup with spoon",
       productType: "PRESENTATION",
-      priceCents: 50,
+      priceCents: 150000,
       stock: 200,
       minStock: 30,
       emoji: "🥤",
@@ -211,7 +214,7 @@ export async function seedDatabase() {
       descriptionEs: "Para llevar hasta 4 sabores",
       descriptionEn: "Takeaway box for up to 4 flavors",
       productType: "PRESENTATION",
-      priceCents: 1450,
+      priceCents: 4200000,
       stock: 30,
       minStock: 8,
       emoji: "📦",
@@ -225,7 +228,7 @@ export async function seedDatabase() {
       descriptionEs: "Porción crujiente de 25g",
       descriptionEn: "Crunchy 25g topping portion",
       productType: "TOPPING",
-      priceCents: 100,
+      priceCents: 300000,
       stock: 70,
       minStock: 10,
       emoji: "🥜",
@@ -239,7 +242,7 @@ export async function seedDatabase() {
       descriptionEs: "Baño tibio de chocolate artesanal",
       descriptionEn: "Warm artisanal chocolate fudge drizzle",
       productType: "TOPPING",
-      priceCents: 95,
+      priceCents: 250000,
       stock: 85,
       minStock: 10,
       emoji: "🍯",
@@ -253,7 +256,7 @@ export async function seedDatabase() {
       descriptionEs: "Arándanos, frambuesas y moras",
       descriptionEn: "Blueberries, raspberries, and blackberries",
       productType: "TOPPING",
-      priceCents: 150,
+      priceCents: 400000,
       stock: 8,
       minStock: 10, // Intentionally low stock to demonstrate low-stock badge
       emoji: "🫐",
@@ -267,7 +270,7 @@ export async function seedDatabase() {
       descriptionEs: "2 bolas a elección en cono waffle con 1 topping",
       descriptionEn: "2 scoops of choice in waffle cone with 1 topping",
       productType: "COMBO",
-      priceCents: 750,
+      priceCents: 2100000,
       stock: 40,
       minStock: 10,
       emoji: "🍧",
@@ -281,7 +284,7 @@ export async function seedDatabase() {
       descriptionEs: "Batido cremoso con crema chantilly",
       descriptionEn: "Creamy milkshake topped with whipped cream",
       productType: "COMBO",
-      priceCents: 650,
+      priceCents: 1850000,
       stock: 55,
       minStock: 10,
       emoji: "🥛",
@@ -296,7 +299,7 @@ export async function seedDatabase() {
       .values({ ...prod, imageUrl })
       .onConflictDoUpdate({
         target: products.sku,
-        set: { imageUrl },
+        set: { imageUrl, priceCents: prod.priceCents },
       });
   }
 

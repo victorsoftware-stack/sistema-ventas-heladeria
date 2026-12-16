@@ -361,7 +361,7 @@ export function PosTerminal({
             <input
               type="number"
               min="0"
-              step="0.5"
+              step={settings.currency === "COP" ? "500" : "0.5"}
               value={discountInput}
               onChange={(e) => setDiscountInput(e.target.value)}
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-20 pr-3 py-2 text-xs text-right font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500"
@@ -427,15 +427,19 @@ export function PosTerminal({
             <input
               type="number"
               min="0"
-              step="0.5"
+              step={settings.currency === "COP" ? "1000" : "0.5"}
               value={amountPaidInput}
               onChange={(e) => setAmountPaidInput(e.target.value)}
-              placeholder={`${t.pos.amountPaid} (${(totalCents / 100).toFixed(2)})`}
+              placeholder={`${t.pos.amountPaid} (${(totalCents / 100).toFixed(settings.currency === "COP" ? 0 : 2)})`}
               className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
             <button
               type="button"
-              onClick={() => setAmountPaidInput((totalCents / 100).toFixed(2))}
+              onClick={() =>
+                setAmountPaidInput(
+                  (totalCents / 100).toFixed(settings.currency === "COP" ? 0 : 2)
+                )
+              }
               className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               {t.pos.exactAmount}
